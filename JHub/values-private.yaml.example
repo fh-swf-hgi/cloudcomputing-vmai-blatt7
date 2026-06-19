@@ -1,0 +1,11 @@
+# Diese Datei nach values-private.yaml kopieren und ein eigenes Passwort setzen.
+# values-private.yaml ist über .gitignore vom Commit ausgeschlossen.
+
+hub:
+  config:
+    JupyterHub:
+      authenticator_class: shared-password
+    Authenticator:
+      allow_all: true
+    SharedPasswordAuthenticator:
+      user_password: "<EIGENES_PASSWORT>"

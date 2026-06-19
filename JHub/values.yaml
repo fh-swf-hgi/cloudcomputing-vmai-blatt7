@@ -1,0 +1,25 @@
+# Öffentliche Konfiguration für die optionale JupyterHub-Aufgabe.
+# Die Zugangsdaten gehören in values-private.yaml und werden nicht versioniert.
+
+proxy:
+  service:
+    type: ClusterIP
+
+singleuser:
+  image:
+    name: quay.io/jupyterhub/k8s-singleuser-sample
+    tag: "4.3.5"
+    pullPolicy: IfNotPresent
+  defaultUrl: /lab
+  cpu:
+    guarantee: 0.5
+    limit: 1
+  memory:
+    guarantee: 512M
+    limit: 1G
+
+# Nicht verwendete Notebook-Server werden nach 15 Minuten beendet.
+cull:
+  enabled: true
+  timeout: 900
+  every: 300

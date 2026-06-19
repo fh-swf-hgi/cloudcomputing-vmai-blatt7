@@ -7,6 +7,7 @@ Dieses Repository enthält die Vorlagen für Aufgabenblatt 7 des Moduls Cloud Co
 - `main.tf`: Terraform-Konfiguration für einen regionalen GKE-Autopilot-Cluster.
 - `terraform.tfvars.example`: Beispiel für die persönlichen Terraform-Variablen.
 - `flask.yaml`: Kubernetes-Manifest für Namespace, Deployment und Service.
+- `JHub/`: Helm-Konfiguration und Anleitung für die optionale JupyterHub-Aufgabe.
 
 ## Verwendung
 
@@ -40,3 +41,7 @@ Dieses Repository enthält die Vorlagen für Aufgabenblatt 7 des Moduls Cloud Co
    ```
 
 Die lokale Datei `terraform.tfvars`, Terraform-Zustände und Plandateien sind absichtlich nicht versioniert.
+
+## Optionale JupyterHub-Aufgabe
+
+Die Dateien im Verzeichnis `JHub/` werden erst verwendet, nachdem der GKE-Cluster erstellt wurde. Die Anleitung befindet sich in [JHub/README.md](JHub/README.md).
