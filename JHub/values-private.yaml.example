@@ -1,11 +1,21 @@
-# Diese Datei nach values-private.yaml kopieren und ein eigenes Passwort setzen.
-# values-private.yaml ist über .gitignore vom Commit ausgeschlossen.
-
 hub:
+  image:
+    name: quay.io/jupyterhub/k8s-hub
+    tag: "4.3.5"
+
+  extraConfig:
+    00-install-firstuse: |
+      import sys
+      import subprocess
+      subprocess.check_call([
+          sys.executable, "-m", "pip", "install",
+          "jupyterhub-firstuseauthenticator"
+      ])
+
   config:
     JupyterHub:
-      authenticator_class: shared-password
+      authenticator_class: firstuseauthenticator.FirstUseAuthenticator
     Authenticator:
       allow_all: true
-    SharedPasswordAuthenticator:
-      user_password: "<EIGENES_PASSWORT>"
+      admin_users:
+        - root
