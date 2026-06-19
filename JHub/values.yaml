@@ -1,16 +1,33 @@
 # Öffentliche Konfiguration für die optionale JupyterHub-Aufgabe.
-# Die Zugangsdaten gehören in values-private.yaml und werden nicht versioniert.
+# Zugangsdaten gehören in values-private.yaml und werden nicht versioniert.
 
 proxy:
   service:
+    # Für Autopilot/Ingress/IAP/Port-forwarding ok.
+    # Für direkten externen Zugriff: LoadBalancer statt ClusterIP.
     type: ClusterIP
+
+hub:
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+      ephemeral-storage: 1Gi
+    limits:
+      cpu: 1
+      memory: 1Gi
+      ephemeral-storage: 2Gi
+  readinessProbe:
+    initialDelaySeconds: 60
 
 singleuser:
   image:
     name: quay.io/jupyterhub/k8s-singleuser-sample
     tag: "4.3.5"
     pullPolicy: IfNotPresent
+
   defaultUrl: /lab
+
   cpu:
     guarantee: 0.5
     limit: 1
@@ -18,8 +35,35 @@ singleuser:
     guarantee: 512M
     limit: 1G
 
+  storage:
+    capacity: 10G
+
+  cloudMetadata:
+    blockWithIptables: false
+
+  extraResource:
+    guarantees:
+      ephemeral-storage: 1G
+    limits:
+      ephemeral-storage: 5G
+
 # Nicht verwendete Notebook-Server werden nach 15 Minuten beendet.
 cull:
   enabled: true
   timeout: 900
   every: 300
+
+scheduling:
+  # GKE Autopilot erlaubt keinen Custom Scheduler für Workloads.
+  userScheduler:
+    enabled: false
+
+  # Placeholder-Pods nutzen sonst ebenfalls den User-Scheduler.
+  userPlaceholder:
+    enabled: false
+
+prePuller:
+  hook:
+    enabled: true
+  continuous:
+    enabled: true
